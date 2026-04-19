@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Nike Chat - Professional WhatsApp Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #111b21;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* WhatsApp Green Header */
+        .header {
+            background: #202c33;
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #111b21;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .online-status {
+            font-size: 11px;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #25D366;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .call-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .call-btns button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Status Row - WhatsApp Stories */
+        .status-row {
+            background: #111b21;
+            padding: 10px 16px;
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            flex-shrink: 0;
+            border-bottom: 1px solid #2a3942;
+        }
+
+        .status-item {
+            text-align: center;
+            cursor: pointer;
+            min-width: 65px;
+        }
+
+        .status-circle {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin: 0 auto;
+        }
+
+        .status-name {
+            font-size: 11px;
+            margin-top: 5px;
+            color: #aebac1;
+        }
+
+        /* Users/Contacts Bar */
+        .users-bar {
+            background: #111b21;
+            padding: 8px 16px;
+            overflow-x: auto;
+            white-space: nowrap;
+            flex-shrink: 0;
+            border-bottom: 1px solid #2a3942;
+        }
+
+        .user-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #202c33;
+            color: #e9edef;
+            padding: 6px 14px;
+            border-radius: 30px;
+            margin-right: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .user-chip.active {
+            background: #25D366;
+            color: #111b21;
+        }
+
+        /* Messages Area */
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            background: #0b141a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Message Bubbles - WhatsApp Style */
+        .message {
+            max-width: 75%;
+            padding: 8px 12px;
+            border-radius: 18px;
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            font-size: 14px;
+            position: relative;
+            animation: fadeIn 0.2s;
+        }
+
+        .message.sent {
+            background: #005c4b;
+            color: #e9edef;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.received {
+            background: #202c33;
+            color: #e9edef;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-name {
+            font-size: 11px;
+            font-weight: bold;
+            color: #25D366;
+            margin-bottom: 3px;
+        }
+
+        .message-text {
+            line-height: 1.4;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #8696a0;
+            text-align: right;
+            margin-top: 3px;
+        }
+
+        /* Image in message */
+        .message-image {
+            max-width: 200px;
+            border-radius: 12px;
+            margin-top: 4px;
+        }
+
+        /* Reactions */
+        .reaction-badge {
+            display: inline-flex;
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+            padding: 2px 6px;
+            font-size: 11px;
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        /* Typing Status */
+        .typing-status {
+            background: #111b21;
+            padding: 6px 16px;
+            font-size: 12px;
+            color: #8696a0;
+            font-style: italic;
+            min-height: 32px;
+            flex-shrink: 0;
+            border-top: 1px solid #2a3942;
+        }
+
+        .typing-status.active {
+            color: #25D366;
+        }
+
+        /* Input Area */
+        .input-area {
+            background: #202c33;
+            padding: 10px 16px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .input-area .attach-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #aebac1;
+            padding: 5px;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            outline: none;
+            background: #2a3942;
+            color: #e9edef;
+        }
+
+        .input-area input::placeholder {
+            color: #8696a0;
+        }
+
+        .input-area .emoji-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #aebac1;
+            padding: 5px;
+        }
+
+        .input-area .send-btn {
+            background: #25D366;
+            border: none;
+            color: #111b21;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111b21;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .login-card {
+            background: #202c33;
+            padding: 35px 25px;
+            border-radius: 25px;
+            text-align: center;
+            width: 85%;
+            max-width: 320px;
+        }
+
+        .login-card h1 {
+            color: #25D366;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-card p {
+            color: #8696a0;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            text-align: center;
+            background: #2a3942;
+            color: #e9edef;
+            outline: none;
+        }
+
+        .login-card input::placeholder {
+            color: #8696a0;
+        }
+
+        .login-card button {
+            background: #25D366;
+            color: #111b21;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        /* Video Call Modal - Professional */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 600;
+            flex-direction: column;
+        }
+
+        .remote-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .remote-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .local-video-container {
+            position: absolute;
+            bottom: 90px;
+            right: 15px;
+            width: 110px;
+            height: 150px;
+            border-radius: 12px;
+            border: 2px solid #25D366;
+            overflow: hidden;
+            background: #1a1a1a;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .local-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .call-controls {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .call-controls button {
+            background: rgba(30,30,35,0.9);
+            border: none;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .call-controls button:active {
+            transform: scale(0.95);
+        }
+
+        .call-controls .end {
+            background: #dc3545;
+        }
+
+        .call-controls .pip {
+            background: #007bff;
+        }
+
+        .call-status {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            z-index: 15;
+            white-space: nowrap;
+        }
+
+        /* Incoming Call */
+        .incoming-call {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 550;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .incoming-card {
+            background: #202c33;
+            padding: 35px;
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+            width: 280px;
+        }
+
+        .incoming-card h2 {
+            color: #25D366;
+            margin-bottom: 15px;
+        }
+
+        .incoming-card p {
+            font-size: 24px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .incoming-card button {
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .accept { background: #25D366; color: #111b21; }
+        .reject { background: #dc3545; color: white; }
+
+        /* Delete Menu */
+        .delete-menu {
+            display: none;
+            position: fixed;
+            background: #202c33;
+            border-radius: 15px;
+            overflow: hidden;
+            z-index: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .delete-menu button {
+            padding: 12px 25px;
+            border: none;
+            background: #202c33;
+            color: #e9edef;
+            width: 100%;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .delete-menu button:hover {
+            background: #2a3942;
+        }
+
+        .delete-menu .delete-for-all {
+            color: #ff6b6b;
+            border-top: 1px solid #2a3942;
+        }
+
+        /* Emoji Picker */
+        .emoji-picker {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: #202c33;
+            border-radius: 20px;
+            padding: 12px;
+            width: 290px;
+            max-height: 260px;
+            overflow-y: auto;
+            z-index: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .emoji-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .emoji-list span {
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.1s;
+        }
+
+        .emoji-list span:active {
+            transform: scale(1.2);
+        }
+
+        /* Reaction Picker */
+        .reaction-picker {
+            display: none;
+            position: fixed;
+            background: #202c33;
+            border-radius: 40px;
+            padding: 8px 16px;
+            gap: 12px;
+            z-index: 500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .reaction-picker span {
+            font-size: 26px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .reaction-picker span:active {
+            transform: scale(1.2);
+        }
+
+        /* Attachment Menu */
+        .attach-menu {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            background: #202c33;
+            border-radius: 20px;
+            overflow: hidden;
+            z-index: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .attach-menu button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            border: none;
+            background: #202c33;
+            color: #e9edef;
+            width: 100%;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .attach-menu button:hover {
+            background: #2a3942;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #202c33;
+            color: #e9edef;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            z-index: 400;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* PiP Window */
+        .pip-window {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 140px;
+            height: 190px;
+            background: #000;
+            border-radius: 15px;
+            border: 2px solid #25D366;
+            z-index: 700;
+            overflow: hidden;
+            cursor: move;
+        }
+        .pip-window video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111b21;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a3942;
+            border-radius: 5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<!-- Login -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <h1>💬 Nike Chat</h1>
+        <p>Professional WhatsApp Clone</p>
+        <input type="text" id="username" placeholder="आपका नाम" maxlength="20">
+        <input type="text" id="roomCode" placeholder="रूम कोड" maxlength="4" value="1234">
+        <button onclick="joinChat()">✨ ज्वाइन करें ✨</button>
+    </div>
+</div>
+
+<!-- Main App -->
+<div id="app" style="display: none; height: 100vh; flex-direction: column;">
+    <div class="header">
+        <div class="user-info">
+            <div class="user-avatar" id="userAvatar"></div>
+            <div class="user-details">
+                <div class="user-name" id="userName"></div>
+                <div class="online-status"><span class="status-dot"></span> Online</div>
+            </div>
+        </div>
+        <div class="call-btns">
+            <button onclick="makeCall('voice')">🎤</button>
+            <button onclick="makeCall('video')">📹</button>
+        </div>
+    </div>
+    
+    <!-- Stories Row -->
+    <div class="status-row" id="statusRow">
+        <div class="status-item" onclick="addStatus()">
+            <div class="status-circle">➕</div>
+            <div class="status-name">My Story</div>
+        </div>
+    </div>
+    
+    <!-- Contacts -->
+    <div class="users-bar" id="usersBar">
+        <span style="color:#8696a0;">लोड हो रहा...</span>
+    </div>
+    
+    <!-- Messages -->
+    <div class="messages-area" id="messagesArea">
+        <div style="text-align:center;color:#8696a0;padding:30px;">👋 Select a contact to start chatting</div>
+    </div>
+    
+    <!-- Typing -->
+    <div class="typing-status" id="typingStatus"></div>
+    
+    <!-- Input -->
+    <div class="input-area">
+        <button class="attach-btn" onclick="toggleAttachMenu()">📎</button>
+        <input type="text" id="msgInput" placeholder="Type a message" onkeypress="if(event.key==='Enter') sendMessage()" onkeydown="startTyping()" onkeyup="stopTyping()">
+        <button class="emoji-btn" onclick="toggleEmojiPicker()">😀</button>
+        <button class="send-btn" onclick="sendMessage()">📤</button>
+    </div>
+</div>
+
+<!-- Attachment Menu -->
+<div class="attach-menu" id="attachMenu">
+    <button onclick="sendImage()">📷 Photo</button>
+    <button onclick="sendDocument()">📄 Document</button>
+    <button onclick="sendLocation()">📍 Location</button>
+    <button onclick="sendContact()">👤 Contact</button>
+</div>
+
+<!-- Emoji Picker -->
+<div class="emoji-picker" id="emojiPicker">
+    <div class="emoji-list" id="emojiList"></div>
+</div>
+
+<!-- Reaction Picker -->
+<div class="reaction-picker" id="reactionPicker">
+    <span onclick="addReaction('👍')">👍</span>
+    <span onclick="addReaction('❤️')">❤️</span>
+    <span onclick="addReaction('😂')">😂</span>
+    <span onclick="addReaction('😮')">😮</span>
+    <span onclick="addReaction('😢')">😢</span>
+    <span onclick="addReaction('😡')">😡</span>
+</div>
+
+<!-- Delete Menu -->
+<div class="delete-menu" id="deleteMenu">
+    <button onclick="deleteForMe()">🗑️ Delete for me</button>
+    <button class="delete-for-all" onclick="deleteForEveryone()">🚫 Delete for everyone</button>
+</div>
+
+<!-- Incoming Call -->
+<div class="incoming-call" id="incomingCall">
+    <div class="incoming-card">
+        <h2>📞 Incoming Call</h2>
+        <p id="callerName"></p>
+        <button class="accept" onclick="acceptCall()">✅ Accept</button>
+        <button class="reject" onclick="rejectCall()">❌ Reject</button>
+    </div>
+</div>
+
+<!-- Video Call -->
+<div class="video-modal" id="videoModal">
+    <div class="remote-video-container">
+        <video class="remote-video" id="remoteVideo" autoplay playsinline></video>
+    </div>
+    <div class="local-video-container">
+        <video class="local-video" id="localVideo" autoplay muted playsinline></video>
+    </div>
+    <div class="call-status" id="callStatus">Connecting...</div>
+    <div class="call-controls">
+        <button id="micBtn" onclick="toggleMicrophone()">🎤</button>
+        <button id="camBtn" onclick="toggleCamera()">📹</button>
+        <button onclick="switchCamera()">🔄</button>
+        <button class="pip" onclick="enterPipMode()">📱</button>
+        <button class="end" onclick="endCall()">🔴</button>
+    </div>
+</div>
+
+<!-- PiP -->
+<div class="pip-window" id="pipWindow">
+    <video id="pipVideo" autoplay playsinline muted></video>
+</div>
+
+<script>
+    // ==================== Firebase Config ====================
+    const firebaseConfig = {
+        apiKey: "AIzaSyBZuW2L9FIbkdGPNC8e7f9Tr8ygepxTpYk",
+        authDomain: "socialsite-238815.firebaseapp.com",
+        databaseURL: "https://socialsite-238815-default-rtdb.firebaseio.com",
+        projectId: "socialsite-238815",
+        storageBucket: "socialsite-238815.firebasestorage.app",
+        messagingSenderId: "733894538955",
+        appId: "1:733894538955:web:92efe01ead27702136cd4e"
+    };
+    
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    
+    // ==================== Variables ====================
+    let currentUser = "";
+    let currentRoom = "";
+    let targetUser = "";
+    let localStream = null;
+    let pc = null;
+    let activeCall = false;
+    let callType = null;
+    let cameraMode = 'user';
+    let isMicMuted = false;
+    let isCamOff = false;
+    let pendingOffer = null;
+    let incomingFrom = null;
+    let typingTimeout = null;
+    let selectedMessageKey = null;
+    let selectedMessageFrom = null;
+    
+    // Emojis
+    const emojis = ['😀','😃','😄','😁','😆','😅','😂','🤣','😊','😇','🙂','🙃','😉','😌','😍','🥰','😘','😗','😙','😚','😋','😛','😝','😜','🤪','🤨','🧐','🤓','😎','🤩','🥳','😏','😒','😞','😔','😟','😕','🙁','☹️','😣','😖','😫','😩','🥺','😢','😭','😤','😠','😡','🤬','🤯','😳','🥵','🥶','😱','😨','😰','😥','😓','🤗','🤔','🤭','🤫','🤥','😶','😐','😑','😬','🙄','😯','😦','😧','😮','😲','🥱','😴','🤤','😪','😵','🤐','🥴','🤢','🤮','🤧','😷','🤒','🤕','🤑','🤠','😈','👿','👹','👺','🤡','💩','👻','💀','👽','🤖','🎃'];
+    
+    // ==================== UI Helpers ====================
+    function toggleAttachMenu() {
+        const menu = document.getElementById('attachMenu');
+        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        setTimeout(() => menu.style.display = 'none', 3000);
+    }
+    
+    function toggleEmojiPicker() {
+        const picker = document.getElementById('emojiPicker');
+        if(picker.style.display === 'block') {
+            picker.style.display = 'none';
+        } else {
+            picker.style.display = 'block';
+            document.getElementById('emojiList').innerHTML = emojis.map(e => `<span onclick="addEmoji('${e}')">${e}</span>`).join('');
+            setTimeout(() => picker.style.display = 'none', 3000);
+        }
+    }
+    
+    function addEmoji(emoji) {
+        document.getElementById('msgInput').value += emoji;
+        document.getElementById('emojiPicker').style.display = 'none';
+        document.getElementById('msgInput').focus();
+    }
+    
+    // ==================== Attachments ====================
+    function sendImage() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if(file && targetUser) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const msg = {
+                        text: "📷 Photo",
+                        type: "image",
+                        imageUrl: event.target.result,
+                        from: currentUser,
+                        to: targetUser,
+                        time: new Date().toLocaleTimeString(),
+                        timestamp: Date.now()
+                    };
+                    db.ref('rooms/' + currentRoom + '/messages').push(msg);
+                    showNotification("📷 Photo sent");
+                };
+                reader.readAsDataURL(file);
+            } else if(!targetUser) showNotification("Select a contact first!");
+        };
+        input.click();
+        document.getElementById('attachMenu').style.display = 'none';
+    }
+    
+    function sendDocument() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if(file && targetUser) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const msg = {
+                        text: `📄 ${file.name}`,
+                        type: "document",
+                        docName: file.name,
+                        docData: event.target.result,
+                        from: currentUser,
+                        to: targetUser,
+                        time: new Date().toLocaleTimeString(),
+                        timestamp: Date.now()
+                    };
+                    db.ref('rooms/' + currentRoom + '/messages').push(msg);
+                    showNotification("📄 Document sent");
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+        input.click();
+        document.getElementById('attachMenu').style.display = 'none';
+    }
+    
+    function sendLocation() {
+        if(navigator.geolocation && targetUser) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                const lat = pos.coords.latitude;
+                const lng = pos.coords.longitude;
+                const msg = {
+                    text: `📍 Location`,
+                    type: "location",
+                    lat: lat,
+                    lng: lng,
+                    from: currentUser,
+                    to: targetUser,
+                    time: new Date().toLocaleTimeString(),
+                    timestamp: Date.now()
+                };
+                db.ref('rooms/' + currentRoom + '/messages').push(msg);
+                showNotification("📍 Location sent");
+            });
+        } else if(!targetUser) showNotification("Select a contact first!");
+        document.getElementById('attachMenu').style.display = 'none';
+    }
+    
+    function sendContact() {
+        const contact = prompt("Enter contact (Name,Number)");
+        if(contact && targetUser) {
+            const [name, number] = contact.split(',');
+            const msg = {
+                text: `👤 Contact: ${name || contact}`,
+                type: "contact",
+                contactName: name || contact,
+                contactNumber: number || "",
+                from: currentUser,
+                to: targetUser,
+                time: new Date().toLocaleTimeString(),
+                timestamp: Date.now()
+            };
+            db.ref('rooms/' + currentRoom + '/messages').push(msg);
+            showNotification("👤 Contact sent");
+        }
+        document.getElementById('attachMenu').style.display = 'none';
+    }
+    
+    // ==================== Status ====================
+    function addStatus() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const status = {
+                        user: currentUser,
+                        image: event.target.result,
+                        time: Date.now(),
+                        expires: Date.now() + (24 * 60 * 60 * 1000)
+                    };
+                    db.ref('status/' + currentRoom + '/' + currentUser).push(status);
+                    showNotification("✨ Story added!");
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+        input.click();
+    }
+    
+    function loadStatus() {
+        db.ref('status/' + currentRoom).on('value', (snap) => {
+            const statuses = snap.val() || {};
+            const row = document.getElementById('statusRow');
+            let html = `<div class="status-item" onclick="addStatus()">
+                <div class="status-circle">➕</div>
+                <div class="status-name">My Story</div>
+            </div>`;
+            
+            for(let user in statuses) {
+                if(user === currentUser) continue;
+                const userStatuses = statuses[user];
+                let latest = null;
+                for(let key in userStatuses) {
+                    if(userStatuses[key].expires > Date.now()) latest = userStatuses[key];
+                }
+                if(latest) {
+                    html += `<div class="status-item" onclick="viewStatus('${user}')">
+                        <div class="status-circle" style="background-image: url(${latest.image}); background-size: cover;"></div>
+                        <div class="status-name">${user}</div>
+                    </div>`;
+                }
+            }
+            row.innerHTML = html;
+        });
+    }
+    
+    function viewStatus(user) {
+        showNotification(`Viewing ${user}'s story`);
+    }
+    
+    // ==================== Join Chat ====================
+    function joinChat() {
+        let name = document.getElementById('username').value.trim();
+        let room = document.getElementById('roomCode').value.trim();
+        if(!name) { alert("Enter your name!"); return; }
+        if(!room) room = "1234";
+        
+        currentUser = name;
+        currentRoom = room;
+        
+        document.getElementById('userName').innerHTML = name;
+        document.getElementById('userAvatar').innerHTML = name.charAt(0).toUpperCase();
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('app').style.display = 'flex';
+        
+        // Presence
+        const userRef = db.ref('rooms/' + currentRoom + '/users/' + currentUser);
+        userRef.set({ name: currentUser, online: true, time: Date.now() });
+        userRef.onDisconnect().remove();
+        
+        // Online users
+        db.ref('rooms/' + currentRoom + '/users').on('value', (snap) => {
+            let users = snap.val() || {};
+            let userList = Object.keys(users);
+            let bar = document.getElementById('usersBar');
+            if(userList.length <= 1) {
+                bar.innerHTML = '<span style="color:#8696a0;">🤔 No one online</span>';
+            } else {
+                bar.innerHTML = userList.map(u => `
+                    <span class="user-chip ${targetUser === u ? 'active' : ''}" onclick="selectUser('${u}')">
+                        ${u} ${u === currentUser ? '(You)' : ''}
+                    </span>
+                `).join('');
+            }
+        });
+        
+        // Messages
+        db.ref('rooms/' + currentRoom + '/messages').limitToLast(50).on('child_added', (snap) => {
+            const msg = snap.val();
+            if(!msg.deleted && msg.from !== currentUser) {
+                displayMessage(msg, snap.key, false);
+            }
+        });
+        
+        // Sent messages
+        db.ref('rooms/' + currentRoom + '/messages').on('child_added', (snap) => {
+            const msg = snap.val();
+            if(msg.from === currentUser) {
+                displayMessage(msg, snap.key, true);
+            }
+        });
+        
+        // Delete updates
+        db.ref('rooms/' + currentRoom + '/messages').on('child_changed', (snap) => {
+            const msg = snap.val();
+            if(msg.deleted) document.getElementById(`msg-${snap.key}`)?.remove();
+        });
+        
+        setupTypingListener();
+        setupSignaling();
+        loadStatus();
+        
+        showNotification("✅ Connected to chat!");
+    }
+    
+    function selectUser(user) {
+        if(user === currentUser) return;
+        targetUser = user;
+        showNotification(`💬 Chatting with ${user}`);
+        document.querySelectorAll('.user-chip').forEach(el => {
+            el.classList.remove('active');
+            if(el.innerText.includes(user)) el.classList.add('active');
+        });
+        document.getElementById('typingStatus').innerHTML = "";
+    }
+    
+    // ==================== Typing ====================
+    function startTyping() {
+        if(!targetUser) return;
+        if(typingTimeout) clearTimeout(typingTimeout);
+        db.ref('typing/' + currentRoom + '/' + targetUser).set({ user: currentUser, isTyping: true, time: Date.now() });
+        typingTimeout = setTimeout(() => stopTyping(), 3000);
+    }
+    
+    function stopTyping() {
+        if(!targetUser) return;
+        db.ref('typing/' + currentRoom + '/' + targetUser).set({ user: currentUser, isTyping: false, time: Date.now() });
+    }
+    
+    function setupTypingListener() {
+        db.ref('typing/' + currentRoom).on('value', (snap) => {
+            const typingData = snap.val() || {};
+            const statusDiv = document.getElementById('typingStatus');
+            let typingUsers = [];
+            for(let user in typingData) {
+                if(typingData[user].isTyping && typingData[user].user !== currentUser && Date.now() - typingData[user].time < 3000) {
+                    typingUsers.push(typingData[user].user);
+                }
+            }
+            if(typingUsers.length === 1) {
+                statusDiv.innerHTML = `✏️ ${typingUsers[0]} is typing...`;
+                statusDiv.classList.add('active');
+            } else if(typingUsers.length > 1) {
+                statusDiv.innerHTML = `✏️ ${typingUsers.length} people are typing...`;
+                statusDiv.classList.add('active');
+            } else {
+                statusDiv.innerHTML = "";
+                statusDiv.classList.remove('active');
+            }
+        });
+    }
+    
+    // ==================== Messages ====================
+    function sendMessage() {
+        let input = document.getElementById('msgInput');
+        let text = input.value.trim();
+        if(!text) return;
+        if(!targetUser) { showNotification("Select a contact first!"); return; }
+        
+        stopTyping();
+        const msg = {
+            text: text,
+            from: currentUser,
+            to: targetUser,
+            time: new Date().toLocaleTimeString(),
+            timestamp: Date.now()
+        };
+        db.ref('rooms/' + currentRoom + '/messages').push(msg);
+        input.value = '';
+    }
+    
+    function displayMessage(msg, msgKey, isSent) {
+        let area = document.getElementById('messagesArea');
+        if(area.children[0]?.innerText.includes("Select a contact")) area.innerHTML = '';
+        
+        let content = '';
+        if(msg.type === 'image') {
+            content = `<img src="${msg.imageUrl}" class="message-image">`;
+        } else if(msg.type === 'location') {
+            content = `📍 <a href="https://maps.google.com/?q=${msg.lat},${msg.lng}" target="_blank" style="color:#25D366;">View Location</a>`;
+        } else if(msg.type === 'contact') {
+            content = `👤 ${msg.contactName} ${msg.contactNumber ? `📞 ${msg.contactNumber}` : ''}`;
+        } else if(msg.type === 'document') {
+            content = `📄 ${msg.docName}`;
+        } else {
+            content = msg.text;
+        }
+        
+        let reactionsHtml = '';
+        if(msg.reactions) {
+            let reactionList = Object.values(msg.reactions);
+            if(reactionList.length > 0) {
+                reactionsHtml = `<span class="reaction-badge" onclick="showReactionPicker('${msgKey}')">${reactionList[0]}</span>`;
+            }
+        }
+        
+        let div = document.createElement('div');
+        div.className = `message ${isSent ? 'sent' : 'received'}`;
+        div.id = `msg-${msgKey}`;
+        div.innerHTML = `
+            <div class="message-name">${msg.from}</div>
+            <div class="message-text">${content} ${reactionsHtml}</div>
+            <div class="message-time">${msg.time}</div>
+        `;
+        
+        div.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            selectedMessageKey = msgKey;
+            selectedMessageFrom = msg.from;
+            const menu = document.getElementById('deleteMenu');
+            menu.style.display = 'block';
+            menu.style.left = e.pageX + 'px';
+            menu.style.top = e.pageY + 'px';
+            setTimeout(() => menu.style.display = 'none', 3000);
+        });
+        
+        let touchTimer;
+        div.addEventListener('touchstart', (e) => {
+            touchTimer = setTimeout(() => {
+                selectedMessageKey = msgKey;
+                selectedMessageFrom = msg.from;
+                const menu = document.getElementById('deleteMenu');
+                menu.style.display = 'block';
+                menu.style.left = e.touches[0].pageX + 'px';
+                menu.style.top = e.touches[0].pageY + 'px';
+                setTimeout(() => menu.style.display = 'none', 3000);
+            }, 500);
+        });
+        div.addEventListener('touchend', () => clearTimeout(touchTimer));
+        
+        area.appendChild(div);
+        area.scrollTop = area.scrollHeight;
+    }
+    
+    function showReactionPicker(msgKey) {
+        selectedMessageKey = msgKey;
+        const picker = document.getElementById('reactionPicker');
+        picker.style.display = 'flex';
+        setTimeout(() => picker.style.display = 'none', 3000);
+    }
+    
+    function addReaction(reaction) {
+        if(selectedMessageKey) {
+            db.ref('rooms/' + currentRoom + '/messages/' + selectedMessageKey + '/reactions/' + currentUser).set(reaction);
+            showNotification(`Reacted with ${reaction}`);
+            document.getElementById('reactionPicker').style.display = 'none';
+        }
+    }
+    
+    function deleteForMe() {
+        if(selectedMessageKey) {
+            db.ref('deleted/' + currentRoom + '/' + currentUser + '/' + selectedMessageKey).set(true);
+            document.getElementById(`msg-${selectedMessageKey}`)?.remove();
+            document.getElementById('deleteMenu').style.display = 'none';
+            showNotification("Message deleted");
+        }
+    }
+    
+    function deleteForEveryone() {
+        if(selectedMessageKey && selectedMessageFrom === currentUser) {
+            db.ref('rooms/' + currentRoom + '/messages/' + selectedMessageKey).update({ deleted: true, deletedBy: currentUser });
+            document.getElementById('deleteMenu').style.display = 'none';
+            showNotification("Message deleted for everyone");
+        } else if(selectedMessageFrom !== currentUser) {
+            showNotification("You can only delete your own messages!");
+            document.getElementById('deleteMenu').style.display = 'none';
+        }
+    }
+    
+    // ==================== Video Call ====================
+    function setupSignaling() {
+        db.ref('signaling/' + currentUser).on('child_added', async (snap) => {
+            const data = snap.val();
+            if(data.type === 'offer' && !activeCall) {
+                incomingFrom = data.from;
+                callType = data.callType;
+                pendingOffer = data;
+                document.getElementById('callerName').innerText = data.from;
+                document.getElementById('incomingCall').style.display = 'flex';
+                snap.ref.remove();
+            } else if(data.type === 'answer' && pc) {
+                await pc.setRemoteDescription(new RTCSessionDescription({ type: 'answer', sdp: data.sdp }));
+                document.getElementById('callStatus').innerText = "Connected";
+                setTimeout(() => { let cs = document.getElementById('callStatus'); if(cs) cs.style.display = 'none'; }, 2000);
+                snap.ref.remove();
+            } else if(data.type === 'ice-candidate' && pc) {
+                try { await pc.addIceCandidate(new RTCIceCandidate(data.candidate)); } catch(e) {}
+                snap.ref.remove();
+            } else if(data.type === 'end-call') {
+                endCall();
+                snap.ref.remove();
+            }
+        });
+    }
+    
+    function sendSignal(to, data) { db.ref('signaling/' + to).push(data); }
+    
+    async function makeCall(type) {
+        if(!targetUser) { showNotification("Select a contact first!"); return; }
+        if(activeCall) return;
+        activeCall = true; callType = type;
+        try {
+            const constraints = { audio: true, video: type === 'video' ? { facingMode: cameraMode } : false };
+            localStream = await navigator.mediaDevices.getUserMedia(constraints);
+            if(type === 'video') {
+                document.getElementById('localVideo').srcObject = localStream;
+                document.getElementById('videoModal').style.display = 'flex';
+                document.getElementById('callStatus').style.display = 'flex';
+                document.getElementById('callStatus').innerText = "Calling...";
+            }
+            createPeerConnection();
+            localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+            const offer = await pc.createOffer();
+            await pc.setLocalDescription(offer);
+            sendSignal(targetUser, { type: 'offer', from: currentUser, sdp: offer.sdp, callType: type });
+        } catch(e) { showNotification("Cannot make call!"); endCall(); }
+    }
+    
+    async function acceptCall() {
+        document.getElementById('incomingCall').style.display = 'none';
+        activeCall = true; callType = pendingOffer.callType; targetUser = incomingFrom;
+        try {
+            const constraints = { audio: true, video: callType === 'video' ? { facingMode: cameraMode } : false };
+            localStream = await navigator.mediaDevices.getUserMedia(constraints);
+            if(callType === 'video') {
+                document.getElementById('localVideo').srcObject = localStream;
+                document.getElementById('videoModal').style.display = 'flex';
+                document.getElementById('callStatus').style.display = 'flex';
+                document.getElementById('callStatus').innerText = "Connecting...";
+            }
+            createPeerConnection();
+            localStream.getTracks().forEach(t => pc.addTrack(t, localStream));
+            await pc.setRemoteDescription(new RTCSessionDescription({ type: 'offer', sdp: pendingOffer.sdp }));
+            const answer = await pc.createAnswer();
+            await pc.setLocalDescription(answer);
+            sendSignal(targetUser, { type: 'answer', from: currentUser, sdp: answer.sdp });
+            pendingOffer = null;
+        } catch(e) { endCall(); }
+    }
+    
+    function rejectCall() {
+        document.getElementById('incomingCall').style.display = 'none';
+        if(incomingFrom) sendSignal(incomingFrom, { type: 'end-call', from: currentUser });
+        pendingOffer = null;
+    }
+    
+    function createPeerConnection() {
+        const config = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+        pc = new RTCPeerConnection(config);
+        pc.onicecandidate = (e) => { if(e.candidate) sendSignal(targetUser, { type: 'ice-candidate', from: currentUser, candidate: e.candidate }); };
+        pc.ontrack = (e) => { const remoteVideo = document.getElementById('remoteVideo'); if(remoteVideo) remoteVideo.srcObject = e.streams[0]; };
+        pc.onconnectionstatechange = () => { if(pc?.connectionState === 'disconnected') endCall(); };
+    }
+    
+    function toggleMicrophone() {
+        if(localStream) {
+            const t = localStream.getAudioTracks()[0];
+            if(t) {
+                isMicMuted = !isMicMuted;
+                t.enabled = !isMicMuted;
+                const btn = document.getElementById('micBtn');
+                if(btn) {
+                    btn.innerHTML = isMicMuted ? "🔇" : "🎤";
+                    btn.style.background = isMicMuted ? "#dc3545" : "rgba(30,30,35,0.9)";
+                }
+            }
+        }
+    }
+    
+    function toggleCamera() {
+        if(localStream) {
+            const t = localStream.getVideoTracks()[0];
+            if(t) {
+                isCamOff = !isCamOff;
+                t.enabled = !isCamOff;
+                const btn = document.getElementById('camBtn');
+                if(btn) {
+                    btn.innerHTML = isCamOff ? "📹❌" : "📹";
+                    btn.style.background = isCamOff ? "#dc3545" : "rgba(30,30,35,0.9)";
+                }
+            }
+        }
+    }
+    
+    async function switchCamera() {
+        if(!activeCall || callType !== 'video') return;
+        cameraMode = cameraMode === 'user' ? 'environment' : 'user';
+        try {
+            const newStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: { exact: cameraMode } } });
+            const newTrack = newStream.getVideoTracks()[0];
+            const sender = pc.getSenders().find(s => s.track?.kind === 'video');
+            if(sender) sender.replaceTrack(newTrack);
+            localStream.getVideoTracks()[0].stop();
+            localStream.removeTrack(localStream.getVideoTracks()[0]);
+            localStream.addTrack(newTrack);
+            document.getElementById('localVideo').srcObject = localStream;
+        } catch(e) {}
+    }
+    
+    function enterPipMode() {
+        if(!activeCall || callType !== 'video') return;
+        const remoteStream = document.getElementById('remoteVideo').srcObject;
+        if(remoteStream) {
+            document.getElementById('pipVideo').srcObject = remoteStream;
+            document.getElementById('pipWindow').style.display = 'block';
+            document.getElementById('videoModal').style.display = 'none';
+            makeDraggable();
+        }
+    }
+    
+    function makeDraggable() {
+        const win = document.getElementById('pipWindow');
+        let isDrag = false, ox, oy;
+        win.addEventListener('touchstart', (e) => {
+            isDrag = true;
+            const t = e.touches[0];
+            ox = t.clientX - win.offsetLeft;
+            oy = t.clientY - win.offsetTop;
+        });
+        document.addEventListener('touchmove', (e) => {
+            if(isDrag) {
+                const t = e.touches[0];
+                win.style.left = (t.clientX - ox) + 'px';
+                win.style.top = (t.clientY - oy) + 'px';
+                win.style.right = 'auto';
+                win.style.bottom = 'auto';
+            }
+        });
+        document.addEventListener('touchend', () => { isDrag = false; });
+    }
+    
+    function endCall() {
+        if(pc) pc.close();
+        if(localStream) localStream.getTracks().forEach(t => t.stop());
+        if(activeCall && targetUser) sendSignal(targetUser, { type: 'end-call', from: currentUser });
+        activeCall = false;
+        document.getElementById('videoModal').style.display = 'none';
+        document.getElementById('pipWindow').style.display = 'none';
+        showNotification("Call ended");
+    }
+    
+    function showNotification(msg) {
+        let n = document.createElement('div');
+        n.className = 'notification';
+        n.innerText = msg;
+        document.body.appendChild(n);
+        setTimeout(() => n.remove(), 2500);
+    }
+</script>
+</body>
+</html>
